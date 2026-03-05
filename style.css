@@ -1,0 +1,322 @@
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+  transition: background 1s ease-in-out;
+}
+
+
+body.sunny {
+  background: linear-gradient(135deg, #facc15, #f97316);
+}
+
+body.cloudy {
+  background: linear-gradient(135deg, #9ca3af, #6b7280);
+}
+
+body.rainy {
+  background: linear-gradient(135deg, #2563eb, #1e3a8a);
+}
+
+body.snowy {
+  background: linear-gradient(135deg, #e0f2fe, #93c5fd);
+  color: #0f172a;
+}
+
+body.clear {
+  background: linear-gradient(135deg, #22d3ee, #06b6d4);
+}
+
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  width: 420px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  padding: 35px 30px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.container:hover {
+  transform: scale(1.02);
+}
+
+h1 {
+  margin-bottom: 25px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h1 i {
+  color: #ffeb3b;
+}
+
+
+.input-group {
+  width: 100%;
+  position: relative;
+}
+
+label {
+  font-size: 18px;
+  font-weight: 600;
+  display: block;
+  text-align: left;
+  margin-bottom: 6px;
+  color: #fff;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+input {
+  width: 100%;
+  height: 50px;
+  border-radius: 10px;
+  border: none;
+  padding-left: 12px;
+  font-size: 16px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  font-weight: 500;
+  transition: box-shadow 0.3s ease;
+}
+
+input:focus {
+  box-shadow: 0 0 8px rgba(20, 184, 166, 0.8);
+}
+
+.fas.fa-magnifying-glass {
+  position: absolute;
+  right: 12px;
+  top: 17px;
+  color: #0ea5e9;
+}
+
+
+.suggestions {
+  position: absolute;
+  top: 55px;
+  left: 0;
+  width: 100%;
+  max-height: 180px;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+}
+
+.suggestion-item {
+  padding: 12px 15px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  transition: background 0.2s ease;
+  font-weight: 500;
+}
+
+.suggestion-item:hover {
+  background: #14b8a6;
+  color: #fff;
+}
+
+.no-results {
+  padding: 12px;
+  color: #888;
+  font-style: italic;
+}
+
+
+.location-btn {
+  margin-top: 15px;
+  background-color: #0e7490;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.location-btn:hover {
+  background-color: #155e75;
+  transform: scale(1.05);
+}
+
+
+.weather-result {
+  margin-top: 30px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 20px;
+  width: 100%;
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.placeholder-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+}
+
+
+.city-info h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.city-info p {
+  font-size: 15px;
+  color: #e2e8f0;
+  margin-top: 4px;
+}
+
+
+.temperature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.temperature img {
+  width: 60px;
+  height: 60px;
+}
+
+.condition {
+  text-transform: capitalize;
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 10px;
+  color: #fffbeb;
+}
+
+.time {
+  font-size: 14px;
+  color: #dbeafe;
+  margin-top: 10px;
+}
+.placeholder-text {
+  text-align: center;
+  margin-top: 1em;
+  font-size: 1rem;
+  color: #444;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 1em 1.2em;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  line-height: 1.5;
+}
+
+
+/* === MEDIA QUERIES === */
+
+/* Small phones (320px–480px) */
+@media (max-width: 480px) {
+  .container {
+    width: 90%;
+    padding: 25px 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  input {
+    height: 45px;
+    font-size: 15px;
+  }
+
+  .temperature {
+    font-size: 28px;
+  }
+
+  .temperature img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .condition {
+    font-size: 18px;
+  }
+
+  .location-btn {
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+}
+
+/* Tablets (481px–768px) */
+@media (max-width: 768px) {
+  .container {
+    width: 80%;
+    padding: 30px 25px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .temperature {
+    font-size: 30px;
+  }
+
+  .condition {
+    font-size: 19px;
+  }
+
+  input {
+    height: 48px;
+    font-size: 15px;
+  }
+
+  .location-btn {
+    font-size: 15px;
+  }
+}
+
+/* Medium laptops (769px–1024px) */
+@media (max-width: 1024px) {
+  .container {
+    width: 60%;
+  }
+}
+
+/* Large screens (1025px and up) */
+@media (min-width: 1025px) {
+  .container {
+    width: 420px;
+  }
+}
